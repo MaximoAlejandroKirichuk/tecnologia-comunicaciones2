@@ -1,0 +1,68 @@
+---
+import type { TopicNode } from '../data/types';
+
+interface Props {
+  node: TopicNode;
+  variant: 'center' | 'sub' | 'compact';
+  fullWidth?: boolean;
+  connectorTarget?: boolean;
+}
+
+const { node, variant, fullWidth = true, connectorTarget = false } = Astro.props;
+const label = node.shortLabel ?? node.title;
+const nodeClasses = [
+  'roadmap-node',
+  variant === 'center' ? 'roadmap-node--center' : 'roadmap-node--sub',
+  variant === 'compact' ? 'roadmap-node--compact' : '',
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div
+  class:list={['node-wrapper', { 'node-wrapper--full': fullWidth }]}
+  data-topic-id={node.id}
+  data-status="none"
+  data-connector-target={connectorTarget ? node.id : undefined}
+>
+  <div class="status-popover" role="group" aria-label={`Estado de ${label}`}>
+    <button
+      type="button"
+      class="popover-btn"
+      data-status-action="learning"
+      data-topic-target={node.id}
+      title="Marcar como Estudiando"
+    >
+      <span aria-hidden="true">📖</span> Estudiando
+    </button>
+    <button
+      type="button"
+      class="popover-btn"
+      data-status-action="done"
+      data-topic-target={node.id}
+      title="Marcar como Listo"
+    >
+      <span aria-hidden="true">✓</span> Listo
+    </button>
+    <button
+      type="button"
+      class="popover-btn"
+      data-status-action="skip"
+      data-topic-target={node.id}
+      title="Omitir tema"
+    >
+      <span aria-hidden="true">✕</span> Omitir
+    </button>
+  </div>
+
+  <button
+    type="button"
+    class={nodeClasses}
+    data-open-topic={node.id}
+    aria-label={`Estudiar ${node.title}`}
+  >
+    {variant === 'center' && <span class="node-unit-tag">{node.unidadLabel}</span>}
+    <span class="node-label">{label}</span>
+    <span class="node-status-badge" data-badge-for={node.id} aria-hidden="true">›</span>
+  </button>
+</div>

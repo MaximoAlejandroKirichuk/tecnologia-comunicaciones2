@@ -1,0 +1,161 @@
+---
+import type { RamaSection, StudyBlock } from '../data/types';
+import NodeCard from './NodeCard.astro';
+
+interface Props {
+  ramas: RamaSection[];
+  studyBlocks: StudyBlock[];
+}
+
+const { ramas, studyBlocks } = Astro.props;
+---
+
+<main class="page-shell">
+  <section class="roadmap-header-grid" aria-label="Navegación y bloques de estudio">
+    <aside class="header-side-card">
+      <h2 class="header-card-title">Bloques de Estudio</h2>
+      <div class="block-filter-list" id="block-filter-list">
+        <button type="button" class="block-btn is-active" data-block-filter="all">
+          <span>
+            Todas las Ramas
+            <span class="block-btn-sub">Mapa completo (8 ramas)</span>
+          </span>
+          <span class="block-count-pill" data-block-count="all">0/0</span>
+        </button>
+        {studyBlocks.map((block) => (
+          <button type="button" class="block-btn" data-block-filter={block.id}>
+            <span>
+              {block.title}
+              <span class="block-btn-sub">{block.ramasLabel}</span>
+            </span>
+            <span class="block-count-pill" data-block-count={block.id}>0/0</span>
+          </button>
+        ))}
+      </div>
+    </aside>
+
+    <div class="roadmap-hero-center">
+      <div class="hero-entry-dots" aria-hidden="true"></div>
+      <h1 class="roadmap-main-title">Intercambio de Archivos Moderno</h1>
+      <p class="roadmap-main-subtitle">
+        Git, HTTPS, SFTP, AS2 y MFT a través de las Capas 7 a 3 del modelo OSI. Hacé clic en cualquier nodo para estudiar y autoevaluarte.
+      </p>
+    </div>
+
+    <aside class="header-side-card header-side-card--muted">
+      <h2 class="header-card-title">Acceso rápido por Rama</h2>
+      <div class="quick-jump-grid">
+        {ramas.map((rama) => (
+          <a class="quick-jump-link" href={`#${rama.id}`} title={rama.title}>
+            R{rama.number}
+          </a>
+        ))}
+      </div>
+      <div class="legend-row">
+        <span class="legend-item">
+          <span class="legend-dot" style="background: #d97706;"></span> Estudiando
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot" style="background: #16a34a;"></span> Listo
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot" style="background: #6b7280;"></span> Omitido
+        </span>
+      </div>
+    </aside>
+  </section>
+
+  <section class="roadmap-canvas" id="roadmap-canvas" aria-label="Mapa de conocimiento de Tecnologías de las Comunicaciones 2">
+    <svg class="connector-layer" id="connector-layer" aria-hidden="true"></svg>
+
+    {ramas.map((rama) => (
+      <div
+        class="rama-row"
+        id={rama.id}
+        data-rama-id={rama.id}
+        data-bloque-id={rama.bloqueId}
+      >
+        <div class="branch-col branch-col--left" data-branch-side="left">
+          {rama.left.map((item) =>
+            item.type === 'node' ? (
+              <NodeCard
+                node={item.node}
+                variant="sub"
+                fullWidth={false}
+                connectorTarget={true}
+              />
+            ) : (
+              <div
+                class="topic-group-box"
+                data-connector-target={item.id}
+                data-branch-group="left"
+              >
+                <h3 class="topic-group-title">{item.title}</h3>
+                <div
+                  class={
+                    item.layout === 'grid'
+                      ? 'topic-group-items--grid'
+                      : 'topic-group-items--stack'
+                  }
+                >
+                  {item.children.map((child) => (
+                    <NodeCard
+                      node={child}
+                      variant={item.layout === 'grid' ? 'compact' : 'sub'}
+                      fullWidth={true}
+                    />
+                  ))}
+                </div>
+              </div>
+            )
+          )}
+        </div>
+
+        <div class="center-col">
+          <NodeCard
+            node={rama.centerNode}
+            variant="center"
+            fullWidth={false}
+            connectorTarget={true}
+          />
+        </div>
+
+        <div class="branch-col branch-col--right" data-branch-side="right">
+          {rama.right.map((item) =>
+            item.type === 'node' ? (
+              <NodeCard
+                node={item.node}
+                variant="sub"
+                fullWidth={false}
+                connectorTarget={true}
+              />
+            ) : (
+              <div
+                class="topic-group-box"
+                data-connector-target={item.id}
+                data-branch-group="right"
+              >
+                <h3 class="topic-group-title">{item.title}</h3>
+                <div
+                  class={
+                    item.layout === 'grid'
+                      ? 'topic-group-items--grid'
+                      : 'topic-group-items--stack'
+                  }
+                >
+                  {item.children.map((child) => (
+                    <NodeCard
+                      node={child}
+                      variant={item.layout === 'grid' ? 'compact' : 'sub'}
+                      fullWidth={true}
+                    />
+                  ))}
+                </div>
+              </div>
+            )
+          )}
+        </div>
+      </div>
+    ))}
+  </section>
+</main>

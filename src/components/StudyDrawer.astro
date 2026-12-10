@@ -1,0 +1,70 @@
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+<aside
+  class="study-drawer"
+  id="study-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="drawer-topic-title"
+  hidden
+>
+  <div class="drawer-topbar">
+    <div class="drawer-tabs" role="tablist">
+      <button
+        type="button"
+        class="drawer-tab is-active"
+        id="tab-material"
+        data-drawer-tab="material"
+        role="tab"
+        aria-selected="true"
+      >
+        Material
+      </button>
+      <button
+        type="button"
+        class="drawer-tab"
+        id="tab-quiz"
+        data-drawer-tab="quiz"
+        role="tab"
+        aria-selected="false"
+      >
+        Autoevaluación
+      </button>
+    </div>
+
+    <div class="drawer-controls">
+      <div class="drawer-status-segmented" role="group" aria-label="Estado del tema">
+        <button type="button" class="drawer-status-btn" data-drawer-status="learning">
+          📖 Estudiando
+        </button>
+        <button type="button" class="drawer-status-btn" data-drawer-status="done">
+          ✓ Listo
+        </button>
+        <button type="button" class="drawer-status-btn" data-drawer-status="skip">
+          ✕ Omitir
+        </button>
+      </div>
+      <button
+        type="button"
+        class="drawer-close-btn"
+        id="drawer-close-btn"
+        aria-label="Cerrar panel de estudio"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer-body" id="drawer-body">
+    <!-- Hydrated dynamically on click -->
+  </div>
+
+  <footer class="drawer-footer">
+    <button type="button" class="drawer-nav-btn" id="drawer-prev-btn">
+      ← Anterior
+    </button>
+    <button type="button" class="drawer-nav-btn" id="drawer-next-btn">
+      Siguiente →
+    </button>
+  </footer>
+</aside>

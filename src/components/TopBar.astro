@@ -1,0 +1,50 @@
+---
+interface Props {
+  totalTopics: number;
+}
+
+const { totalTopics } = Astro.props;
+---
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <span class="brand-badge">TELECO 2 · FINAL</span>
+      <span class="brand-title">Tecnologías de las Comunicaciones 2</span>
+    </div>
+
+    <div class="topbar-progress-pill" aria-live="polite">
+      <div class="progress-bar-track" aria-hidden="true">
+        <div class="progress-bar-fill" id="global-progress-fill"></div>
+      </div>
+      <span class="progress-text" id="global-progress-text">0 / {totalTopics} listos</span>
+      <span class="progress-breakdown" id="global-progress-breakdown">
+        <span>0 estudiando</span>
+        <span>·</span>
+        <span>0 omitidos</span>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="topic-search-input"
+          class="search-input"
+          type="search"
+          placeholder="Buscar protocolo, puerto o RFC..."
+          autocomplete="off"
+          aria-label="Buscar protocolo, puerto o RFC"
+        />
+        <div id="topic-search-results" class="search-results" hidden></div>
+      </div>
+
+      <button type="button" id="reset-progress-btn" class="btn-reset">
+        Reiniciar
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TopBar from '../components/TopBar.astro';
+import RoadmapCanvas from '../components/RoadmapCanvas.astro';
+import Footer from '../components/Footer.astro';
+import StudyDrawer from '../components/StudyDrawer.astro';
+import { ALL_TOPICS, RAMAS, STUDY_BLOCKS } from '../data/roadmap';
+
+const serializedData = JSON.stringify({ topics: ALL_TOPICS }).replace(/</g, '\\u003c');
+---
+
+<Layout title="Tecnologías de las Comunicaciones 2 — Roadmap de Estudio">
+  <TopBar totalTopics={ALL_TOPICS.length} />
+  <RoadmapCanvas ramas={RAMAS} studyBlocks={STUDY_BLOCKS} />
+  <Footer />
+  <StudyDrawer />
+
+  <script
+    type="application/json"
+    id="teleco2-roadmap-data"
+    set:html={serializedData}
+  ></script>
+
+  <script>
+    import { initRoadmapApp } from '../scripts/roadmap-app';
+    initRoadmapApp();
+  </script>
+</Layout>
